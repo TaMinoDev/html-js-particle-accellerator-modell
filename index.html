@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Choose</title>
     <style>
-        body { height: 100vh; width: 100vw; font-family: arial; color: balck; background-color: white; overflow: hidden; margin: 0; padding: 0px; }
+        body { height: 100vh; width: 100vw; font-family: arial; color: balck; background-color: white; overflow: hidden; margin: 0; padding: 15px; }
     </style>
 </head>
 <body>
     <h1>Choose the Version</h1>
     <hr>
-    <button onclick="v1()">Simulate One Particle</button>
+    <button onclick="v1()">Simulate One Particle (Standart)</button> <span id="output">5</span>
     <br>
     <button onclick="v2()">Simulate As Much Particle as you want</button>
     <script>
@@ -22,6 +22,14 @@
         const v2 = () => {
             location.href = './pac_m.html';
         }
+
+        setTimeout(() => {
+            v1();
+        },5000);
+
+        setInterval(() => {
+            document.getElementById('output').innerText = Number(document.getElementById('output').innerText)-1;
+        },1000)
     </script>
 </body>
 </html>
